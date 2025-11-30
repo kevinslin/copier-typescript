@@ -278,6 +278,12 @@ Opus's CI includes format checking and type checking, catching more issues befor
 4. **Watch mode** - Better development workflow
 5. **Runtime example** - Shows how to use the generated code
 
+can you copy the following from codex?
+- use vitest
+- combine check script
+- have watch mode
+- add a runtime exampe
+
 ---
 
 ## Conclusion

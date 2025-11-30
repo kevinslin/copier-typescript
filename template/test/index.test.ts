@@ -1,33 +1,27 @@
-import assert from "node:assert";
-import { describe, it } from "node:test";
+import { describe, expect, it } from "vitest";
 
 import { add, greet } from "../src/index.js";
 
 describe("greet", () => {
   it("should return a greeting message", () => {
-    const result = greet("World");
-    assert.strictEqual(result, "Hello, World!");
+    expect(greet("World")).toBe("Hello, World!");
   });
 
   it("should handle empty string", () => {
-    const result = greet("");
-    assert.strictEqual(result, "Hello, !");
+    expect(greet("")).toBe("Hello, !");
   });
 });
 
 describe("add", () => {
   it("should add two positive numbers", () => {
-    const result = add(2, 3);
-    assert.strictEqual(result, 5);
+    expect(add(2, 3)).toBe(5);
   });
 
   it("should handle negative numbers", () => {
-    const result = add(-1, 1);
-    assert.strictEqual(result, 0);
+    expect(add(-1, 1)).toBe(0);
   });
 
   it("should handle zero", () => {
-    const result = add(0, 0);
-    assert.strictEqual(result, 0);
+    expect(add(0, 0)).toBe(0);
   });
 });

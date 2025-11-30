@@ -25,6 +25,7 @@ export default tseslint.config(
       perfectionist,
     },
     rules: {
+      "@typescript-eslint/restrict-template-expressions": "off",
       "perfectionist/sort-imports": "error",
       "perfectionist/sort-exports": "error",
       "perfectionist/sort-named-imports": "error",
@@ -32,6 +33,6 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ["dist/", "node_modules/", "*.js"],
+    ignores: ["dist/", "node_modules/", "*.js", "*.config.ts"],
   }
 );
