@@ -1,0 +1,69 @@
+{
+  "name": "{{ project_name }}",
+  "version": "0.1.0",
+  "description": "{{ project_description }}",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky"
+  },
+  {% if author_name or author_email -%}
+  "author": "{{ author_name }}{% if author_email %} <{{ author_email }}>{% endif %}",
+  {% endif -%}
+  "license": "{{ license }}",
+  {% if github_username -%}
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/{{ github_username }}/{{ project_name }}.git"
+  },
+  "bugs": {
+    "url": "https://github.com/{{ github_username }}/{{ project_name }}/issues"
+  },
+  "homepage": "https://github.com/{{ github_username }}/{{ project_name }}#readme",
+  {% endif -%}
+  "engines": {
+    "node": ">={{ node_version }}"
+  },
+  "packageManager": "pnpm@9.14.4",
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/node": "^{{ node_version }}",
+    "eslint": "^9.15.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-perfectionist": "^4.1.2",
+    "globals": "^15.12.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.4.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.15.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}
